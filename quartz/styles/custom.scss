@@ -1,4 +1,5 @@
 @use "./variables.scss" as *;
+@use "./atelier/vintage.scss";
 
 html[saved-theme] body {
   --font-text-size: 17px;

@@ -1,0 +1,328 @@
+@use "../variables.scss" as *;
+
+/* The WikiForHost palette, ornaments and icons, adapted to Quartz markup. */
+body[data-slug] {
+  --tennla-paper: #f6edda;
+  --tennla-paper-edge: #efe1c7;
+  --tennla-leather: #eaddc2;
+  --tennla-ink: #302419;
+  --tennla-muted: #6a533b;
+  --tennla-accent: #7e4227;
+  --tennla-accent-hover: #572b1c;
+  --tennla-motif: #a37c48;
+  --tennla-line: #b69a72;
+  --tennla-plaque: #e1c79a;
+  --tennla-plaque-hi: #efdbb4;
+  --tennla-hover: #e3d0ad;
+  --tennla-table: #fbf3e3;
+  --tennla-table-alt: #f2e6cf;
+  --tennla-table-head: #e8d4af;
+}
+
+html[saved-theme="dark"] body[data-slug] {
+  --tennla-paper: #211b15;
+  --tennla-paper-edge: #1b1510;
+  --tennla-leather: #2b2219;
+  --tennla-ink: #f3e7d0;
+  --tennla-muted: #c8ae8a;
+  --tennla-accent: #e8ac81;
+  --tennla-accent-hover: #ffcd9e;
+  --tennla-motif: #92764d;
+  --tennla-line: #7c5e40;
+  --tennla-plaque: #513821;
+  --tennla-plaque-hi: #61472e;
+  --tennla-hover: #443222;
+  --tennla-table: #2c231a;
+  --tennla-table-alt: #34281d;
+  --tennla-table-head: #433120;
+}
+
+body[data-slug] {
+  --tennla-meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 10h8V2h12v8h-8V6h4m4 4h4' fill='none' stroke='black' stroke-width='1.15'/%3E%3C/svg%3E");
+  --tennla-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3 19V5h6l2 3h10v11H3Z'/%3E%3C/svg%3E");
+  --tennla-grain: url("data:image/png;base64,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");
+}
+
+.explorer .folder-container[data-folderpath="бой/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 2.8 20 6v6.2c0 4.1-3.1 7-8 9-4.9-2-8-4.9-8-9V6l8-3.2Z M12 7v9m-4-4.5h8'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="введение-для-новичков/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21h14M7 21V9a5 5 0 0 1 10 0v12M4 9h3m10 0h3m-8 3v5'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="инструменты-и-ссылки/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m10 7 3-3a4.2 4.2 0 0 1 6 6l-3 3m-2 4-3 3a4.2 4.2 0 0 1-6-6l3-3m1 4 6-6'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="культы-и-братства/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 8 9-5 9 5H3Zm2 11h14M3 22h18M6 11v5m6-5v5m6-5v5'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="магия/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3c0 3-3.5 3.8-3.5 6.2a3.5 3.5 0 0 0 7 0c0-1.6-1.1-2.6-1.5-3.2-.3 1-.9 1.4-1.2 1.8C13.2 5.2 12.5 4 12 3ZM4 14h16c-.8 4.2-3.6 6-8 6s-7.2-1.8-8-6Zm5 8h6'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="мастерство-ведущего/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5c2.8 0 4.4 1.8 8 1.8S17.2 5 20 5v7c0 4.1-3.1 7.5-8 9-4.9-1.5-8-4.9-8-9V5Zm3.2 5.8 2.6 1.1m7-1.1-2.6 1.1m-4.7 4.4a4.5 4.5 0 0 0 5 0'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="персонаж/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='7.4' r='3.7'/%3E%3Cpath d='M4.6 20v-1.2c0-3.3 3-5.8 7.4-5.8s7.4 2.5 7.4 5.8V20H4.6Z'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="система-игры/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2.5 8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3L12 2.5ZM3.5 7.3 12 12l8.5-4.7M12 12v9.5m-4-11.9 8.5-4.7'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="существа/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 19c-2.5-2.3 1.8-7.3 5-7.3s7.5 5 5 7.3c-1.3 1.2-3.5-.1-5-.1S8.3 20.2 7 19Z'/%3E%3Cellipse cx='4.4' cy='10' rx='1.5' ry='2'/%3E%3Cellipse cx='9.1' cy='6.3' rx='1.5' ry='2'/%3E%3Cellipse cx='14.9' cy='6.3' rx='1.5' ry='2'/%3E%3Cellipse cx='19.6' cy='10' rx='1.5' ry='2'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="теннла/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Zm6-2v14m6-12v14m-9-8 3-3 6 4 3-2'/%3E%3C/svg%3E");
+}
+
+.explorer .folder-container[data-folderpath="экономика-и-снаряжение/index"] {
+  --tennla-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10V7l3-3h12l3 3v3H3Zm0 0v9h18v-9m-11 0v4h4v-4m-7 5v4m10-4v4'/%3E%3C/svg%3E");
+}
+
+html {
+  color-scheme: light;
+  width: 100%;
+}
+
+html[saved-theme="dark"] {
+  color-scheme: dark;
+}
+
+body[data-slug] #quartz-root.page {
+  --at-faint: var(--tennla-muted);
+  --at-h6: var(--tennla-muted);
+  --at-italic-color: var(--tennla-accent);
+  --at-bold-italic-color: var(--tennla-accent);
+  --light: var(--tennla-paper);
+  --dark: var(--tennla-ink);
+  --darkgray: var(--tennla-ink);
+  --gray: var(--tennla-muted);
+  --secondary: var(--tennla-accent);
+  --tertiary: var(--tennla-accent-hover);
+  background:
+    linear-gradient(90deg, transparent, var(--tennla-paper) 11% 89%, transparent),
+    var(--tennla-grain) repeat,
+    var(--tennla-paper-edge);
+  background-attachment: fixed;
+  color: var(--tennla-ink);
+  min-height: 100dvh;
+
+  .center article > .markdown-preview-view {
+    background: transparent;
+    color: var(--tennla-ink);
+
+    &::before {
+      content: "";
+      display: block;
+      height: 8px;
+      margin-block: 0.75rem 1rem;
+      background: var(--tennla-motif);
+      mask: var(--tennla-meander) left center / 16px 8px repeat-x;
+      opacity: 0.48;
+      pointer-events: none;
+    }
+  }
+
+  .center article a:is(.internal-link, .external-link):not(.is-unresolved),
+  .breadcrumb-container a {
+    color: var(--tennla-accent);
+    text-underline-offset: 0.17em;
+    transition: none;
+
+    &:hover {
+      color: var(--tennla-accent-hover);
+    }
+  }
+
+  .breadcrumb-container :is(p, .breadcrumb-element:last-child a) {
+    color: var(--tennla-muted);
+  }
+
+  .center
+    .markdown-rendered
+    .callout[data-callout]:not(
+      [data-callout="card"],
+      [data-callout="grid"],
+      [data-callout="infobox"]
+    )
+    > .callout-title
+    .callout-title-inner {
+    color: color-mix(in srgb, var(--cc, var(--tennla-accent)) 40%, var(--tennla-ink));
+  }
+
+  .center article .markdown-rendered table {
+    --table-border-color: var(--tennla-line);
+
+    th {
+      background: var(--tennla-table-head);
+      color: var(--tennla-ink);
+    }
+
+    tbody td {
+      background: var(--tennla-table);
+      color: var(--tennla-ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: var(--tennla-table-alt);
+    }
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--tennla-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--tennla-accent) 24%, transparent);
+    color: var(--tennla-ink);
+  }
+
+  .sidebar.left .page-title a,
+  .sidebar.left .explorer-toggle {
+    color: var(--tennla-ink);
+  }
+
+  button.darkmode {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    border: 1px solid var(--tennla-line);
+    border-radius: 4px;
+    background: var(--tennla-paper);
+    color: var(--tennla-accent);
+
+    &:hover {
+      background: var(--tennla-hover);
+    }
+
+    svg {
+      position: static;
+      fill: currentColor;
+    }
+  }
+
+  .explorer .explorer-content {
+    --nav-item-color: var(--tennla-ink);
+    --nav-item-background-hover: var(--tennla-hover);
+    --nav-item-background-active: var(--tennla-plaque);
+    --nav-indentation-guide-color: var(--tennla-line);
+    background-color: var(--tennla-leather);
+  }
+
+  .explorer .explorer-ul {
+    position: relative;
+    padding-inline: 1.25rem 0.25rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 4px 5px;
+      inset-inline-start: 1px;
+      width: 13px;
+      background:
+        linear-gradient(var(--tennla-motif), var(--tennla-motif)) center top / 13px 2px no-repeat,
+        linear-gradient(var(--tennla-line), var(--tennla-line)) center 4px / 11px 2px no-repeat,
+        linear-gradient(var(--tennla-line), var(--tennla-line)) center calc(100% - 4px) / 11px 2px
+          no-repeat,
+        linear-gradient(var(--tennla-motif), var(--tennla-motif)) center bottom / 13px 2px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 1px, var(--tennla-motif) 1px 2px) center /
+          7px calc(100% - 14px) no-repeat;
+      opacity: 0.64;
+      pointer-events: none;
+    }
+  }
+
+  .explorer .explorer-ul :is(.folder-container, .folder-title, .nav-file-title, .folder-icon) {
+    color: var(--tennla-ink);
+    opacity: 1;
+  }
+
+  .explorer .explorer-ul :is(.folder-container, .nav-file-title):hover {
+    background: var(--tennla-hover);
+  }
+
+  .explorer .explorer-ul .nav-file-title.active {
+    background: var(--tennla-plaque);
+    color: var(--tennla-ink);
+  }
+
+  .explorer-ul > li > .folder-container {
+    min-height: 1.9rem;
+    margin-block: 2px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+
+    .folder-title {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-weight: 600;
+    }
+
+    .folder-title::before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      margin-inline-end: 0.45rem;
+      vertical-align: -3px;
+      background: var(--tennla-accent);
+      mask: var(--tennla-icon, var(--tennla-folder)) center / contain no-repeat;
+    }
+  }
+
+  @media all and ($mobile) {
+    .sidebar.left .page-title {
+      flex: 1 1 auto;
+      margin-inline: 0.6rem;
+    }
+
+    .explorer .explorer-content {
+      overflow-y: auto;
+    }
+  }
+
+  @media all and not ($mobile) {
+    .sidebar.left {
+      background-color: var(--tennla-leather);
+      padding-inline: 1.75rem 1.15rem;
+    }
+
+    .sidebar.left .page-title {
+      padding-inline-end: 2.8rem;
+    }
+
+    .sidebar.left > .flex-component:has(button.darkmode) {
+      position: absolute;
+      inset-block-start: $topSpacing - 0.4rem;
+      inset-inline-end: 1.15rem;
+    }
+  }
+}
+
+/* Explorer marks active files. Folder notes use /index, so match the current page's path. */
+@each $section in "бой", "введение-для-новичков", "инструменты-и-ссылки", "культы-и-братства",
+  "магия", "мастерство-ведущего", "персонаж", "система-игры", "существа", "теннла",
+  "экономика-и-снаряжение"
+{
+  body[data-slug^="#{$section}/"]
+    #quartz-root.page
+    .explorer-ul
+    > li
+    > .folder-container[data-folderpath="#{$section}/index"] {
+    background: linear-gradient(var(--tennla-plaque-hi), var(--tennla-plaque));
+    border-color: var(--tennla-motif);
+    box-shadow: inset 0 0 0 1px var(--tennla-plaque-hi);
+  }
+}

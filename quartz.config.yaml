@@ -17,14 +17,13 @@ plugins:
     enabled: true
     options:
       theme: ./quartz/styles/atelier/theme.css
-      mode: light
+      mode: both
       styleSettings:
         "atelier@@at-open-anim": at-open-inkin
         "atelier@@at-boot-anim": at-boot-off
         "atelier@@at-active-line": true
         "atelier@@at-condense": true
         "atelier@@at-condense-editor": true
-        "atelier@@at-paper-texture": at-paper-foxed
       snippets:
         - ./quartz/styles/atelier/myth-wiki.css
   - source: "@quartz-community/explorer"
@@ -51,7 +50,7 @@ plugins:
   - source: "@quartz-community/search"
     enabled: false
   - source: "@quartz-community/darkmode"
-    enabled: false
+    enabled: true
   - source: "@quartz-community/reader-mode"
     enabled: false
   - source: "@quartz-community/breadcrumbs"
