@@ -1,11 +1,34 @@
 @use "./variables.scss" as *;
 
-body {
-  font-size: 17px;
+html[saved-theme] body {
+  --font-text-size: 17px;
 }
 
-.page > #quartz-body .sidebar.left {
-  border-inline-end: 1px solid var(--lightgray);
+.page > #quartz-body {
+  .page-header,
+  .center > article {
+    width: min(100%, var(--file-line-width, 760px));
+    margin-inline: auto;
+  }
+}
+
+@media all and ($desktop) {
+  .page[data-frame="default"] > #quartz-body {
+    grid-template-columns: $sidePanelWidth minmax(0, 1fr);
+    grid-template-areas:
+      "grid-sidebar-left grid-header"
+      "grid-sidebar-left grid-center"
+      "grid-sidebar-left grid-footer";
+
+    .sidebar.right {
+      display: none;
+    }
+
+    .center {
+      box-sizing: border-box;
+      padding-inline: 1.5rem;
+    }
+  }
 }
 
 .page article {
@@ -13,45 +36,7 @@ body {
 }
 
 .page article .table-container {
-  overflow: auto;
-}
-
-.page article th {
-  background: var(--highlight);
-}
-
-.page article tbody tr:nth-child(even) {
-  background: color-mix(in srgb, var(--highlight) 35%, transparent);
-}
-
-.page article .callout {
-  border-radius: 0.4rem;
-}
-
-.page article .dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 1rem;
-  margin: 1.2rem 0;
-}
-
-.page article .dashboard-card {
-  padding: 1rem;
-  border: 1px solid var(--lightgray);
-  border-radius: 0.75rem;
-  background: var(--highlight);
-}
-
-.page article .dashboard-card h3 {
-  margin-top: 0;
-}
-
-.page article .dashboard-card ul {
-  margin-bottom: 0;
-}
-
-@media all and ($mobile) {
-  .page > #quartz-body .sidebar.left {
-    border-inline-end: 0;
-  }
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
 }

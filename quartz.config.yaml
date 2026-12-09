@@ -9,21 +9,24 @@ configuration:
     enableRSS: false
   theme:
     typography:
-      header: Spectral
+      header: IM Fell English
       body: Spectral
-      code: IBM Plex Mono
-    colors:
-      lightMode:
-        light: "#f0e8d4"
-        lightgray: "#d8c8a9"
-        gray: "#8a795c"
-        darkgray: "#473624"
-        dark: "#2a1f14"
-        secondary: "#784922"
-        tertiary: "#5c391c"
-        highlight: "#e7d8b8"
-        textHighlight: "#f0d788"
+      code: Fira Code
 plugins:
+  - source: "@quartz-themes/core"
+    enabled: true
+    options:
+      theme: ./quartz/styles/atelier/theme.css
+      mode: light
+      styleSettings:
+        "atelier@@at-open-anim": at-open-inkin
+        "atelier@@at-boot-anim": at-boot-off
+        "atelier@@at-active-line": true
+        "atelier@@at-condense": true
+        "atelier@@at-condense-editor": true
+        "atelier@@at-paper-texture": at-paper-foxed
+      snippets:
+        - ./quartz/styles/atelier/myth-wiki.css
   - source: "@quartz-community/explorer"
     enabled: true
     options:

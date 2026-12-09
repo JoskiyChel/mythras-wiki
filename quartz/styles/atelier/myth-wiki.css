@@ -1,0 +1,34 @@
+/* mythras-home.css */
+.markdown-preview-view.mythras-home .dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.markdown-preview-view.mythras-home .dashboard-card {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  padding: 1rem;
+  background: var(--background-secondary);
+}
+
+.markdown-preview-view.mythras-home .dashboard-card h3 {
+  margin-top: 0;
+}
+
+.markdown-preview-view.mythras-home .dashboard-card ul {
+  margin-bottom: 0;
+}
+
+.markdown-preview-view.mythras-home {
+  --file-line-width: 1050px;
+}
+
+.markdown-preview-view.mythras-home table {
+  font-size: 0.95em;
+}
+
+.markdown-preview-view.mythras-home .table-view-table {
+  width: 100%;
+}
