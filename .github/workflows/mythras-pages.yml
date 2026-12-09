@@ -3,14 +3,6 @@ name: Publish Mythras wiki
 on:
   push:
     branches: [v5]
-    paths:
-      - "content/**"
-      - "quartz/**"
-      - "quartz.config*.yaml"
-      - "quartz.lock.json"
-      - "package*.json"
-      - "scripts/build-wiki.mjs"
-      - ".github/workflows/mythras-pages.yml"
   workflow_dispatch:
 
 permissions:
