@@ -1,0 +1,49 @@
+name: Publish Mythras wiki
+
+on:
+  push:
+    branches: [v5]
+    paths:
+      - "content/**"
+      - "quartz/**"
+      - "quartz.config*.yaml"
+      - "quartz.lock.json"
+      - "package*.json"
+      - "scripts/build-wiki.mjs"
+      - ".github/workflows/mythras-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node quartz/bootstrap-cli.mjs plugin install --from-config
+      - run: node scripts/build-wiki.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

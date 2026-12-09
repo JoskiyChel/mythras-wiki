@@ -1,0 +1,78 @@
+extends: default
+configuration:
+  pageTitle: Mythras • Теннла
+  baseUrl: joskiychel.github.io/mythras-wiki
+  locale: ru-RU
+  analytics: null
+  enablePopovers: false
+  contentIndex:
+    enableRSS: false
+  theme:
+    typography:
+      header: Spectral
+      body: Spectral
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: "#f0e8d4"
+        lightgray: "#d8c8a9"
+        gray: "#8a795c"
+        darkgray: "#473624"
+        dark: "#2a1f14"
+        secondary: "#784922"
+        tertiary: "#5c391c"
+        highlight: "#e7d8b8"
+        textHighlight: "#f0d788"
+plugins:
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      title: Разделы
+      folderClickBehavior: link
+      folderDefaultState: collapsed
+  - source: "@quartz-community/folder-page"
+    enabled: true
+    options:
+      showFolderCount: false
+      showSubfolders: false
+  - source: "@quartz-community/created-modified-date"
+    enabled: false
+  - source: "@quartz-community/article-title"
+    enabled: false
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/backlinks"
+    enabled: false
+  - source: "@quartz-community/table-of-contents"
+    enabled: false
+  - source: "@quartz-community/search"
+    enabled: false
+  - source: "@quartz-community/darkmode"
+    enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+  - source: "@quartz-community/breadcrumbs"
+    enabled: false
+  - source: "@quartz-community/content-meta"
+    enabled: false
+  - source: "@quartz-community/note-properties"
+    enabled: false
+  - source: "@quartz-community/short-permalinks"
+    enabled: false
+  - source: "@quartz-community/footer"
+    enabled: false
+  - source: "@quartz-community/og-image"
+    enabled: false
+  - source: "@quartz-community/cname"
+    enabled: false
+  - source: "@quartz-community/tag-page"
+    enabled: false
+  - source: "@quartz-community/bases-page"
+    enabled: false
+  - source: "@quartz-community/canvas-page"
+    enabled: false
+layout:
+  byPageType:
+    content:
+      positions:
+        right: []

@@ -1,3 +1,57 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+body {
+  font-size: 17px;
+}
+
+.page > #quartz-body .sidebar.left {
+  border-inline-end: 1px solid var(--lightgray);
+}
+
+.page article {
+  overflow-wrap: anywhere;
+}
+
+.page article .table-container {
+  overflow: auto;
+}
+
+.page article th {
+  background: var(--highlight);
+}
+
+.page article tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--highlight) 35%, transparent);
+}
+
+.page article .callout {
+  border-radius: 0.4rem;
+}
+
+.page article .dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+
+.page article .dashboard-card {
+  padding: 1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.75rem;
+  background: var(--highlight);
+}
+
+.page article .dashboard-card h3 {
+  margin-top: 0;
+}
+
+.page article .dashboard-card ul {
+  margin-bottom: 0;
+}
+
+@media all and ($mobile) {
+  .page > #quartz-body .sidebar.left {
+    border-inline-end: 0;
+  }
+}
