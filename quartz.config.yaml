@@ -52,7 +52,10 @@ plugins:
   - source: "@quartz-community/reader-mode"
     enabled: false
   - source: "@quartz-community/breadcrumbs"
-    enabled: false
+    enabled: true
+    options:
+      rootName: Главная
+      spacerSymbol: "›"
   - source: "@quartz-community/content-meta"
     enabled: false
   - source: "@quartz-community/note-properties"
